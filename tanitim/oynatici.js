@@ -4,7 +4,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'
 document.querySelectorAll('[data-i]').forEach(e=>e.outerHTML=icon(e.dataset.i));
 if(innerWidth<=580){$('read').classList.add('active');$('read').setAttribute('aria-pressed','true');$('reading').hidden=false}
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),num=x=>Number(x).toLocaleString('tr-TR'),line=(a,b,cls='')=>'<div class="line '+cls+'"><span>'+a+'</span><b>'+b+'</b></div>';
-const labs=['Av ödülünü hesapla','Sınıfları karşılaştır','EXP rotanı dene','Becerini evrimle','Demirciyi dene','İlmekleri değiştir','Zindanını seç','Kervan yükünü hazırla','Yoldaşını seç','Şerefini hesapla','Sezon puanını bul','Oda avını hesapla','Pazarda satış dene','Rotanı seç'];
+const labs=['Av ödülünü hesapla','Sınıfları karşılaştır','EXP rotanı dene','Becerini evrimle','Demirciyi dene','İlmekleri değiştir','Zindanını seç','Kervan yükünü hazırla','Yoldaşını seç','Şerefini hesapla','Sezon puanını bul','Çevrim içi avnı hesapla','Pazarda satış dene','Rotanı seç'];
 const foldText=t=>t.toLocaleLowerCase('tr').replaceAll('ı','i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 let chapter=-1,scene=-1,expanded=-1,labOpen=false,lastScroll=0,started=false,memory=0,restore=false;
 const find=(a,t)=>Math.max(0,a.findLastIndex(s=>s.at<=t+.001));
@@ -154,9 +154,9 @@ function demo(i){lab.onclick=null;
  }else if(i===10){
  ui=amount('Yaratık ve bölge bossu',0,250,999999)+amount('Anıt',1,25,999999)+amount('Zindan bossu',2,2,9999);
  render=()=>{let n=y(0)+y(1)*4+y(2)*100,l=R.STEPS.filter(k=>k<=n).length;return '<big>'+num(n)+' sezon puanı</big>'+line('Kademe',l+' / 10')+line('Sonraki hedef',l<10?num(R.STEPS[l]-n)+' puan':'Tamamlandı')+line('Ek sıra',num(R.PASS_PRICE)+' altın')};
- note='Yerel sezon kartının hesabıdır. 28 günlük oda sezonu ayrı ilerler.';
+ note='Yerel sezon kartının hesabıdır. 28 günlük çevrim içi sezon ayrı ilerler.';
  }else if(i===11){
- ui=slider('Oda avı • dakika',0,0,960,60)+slider('Kuvvet puanı',1,0,5,3);
+ ui=slider('Çevrim içi av • dakika',0,0,960,60)+slider('Kuvvet puanı',1,0,5,3);
  render=()=>{let n=y(0)*5;return '<big>'+num(n)+' hedef</big>'+line('Bölge bossu',Math.floor(n/5))+line('Avdan şan',Math.floor(y(0)/30))+line('Kuvvet / Direnç',y(1)+' / '+(5-y(1)))+line('Saldırı','+'+y(1)*2)+line('Savunma','+'+(5-y(1)))};
  note='Av süresi en çok 16 saattir. Stat örneğinde daha önce kazanılmış 5 puan dağıtılır.';
  }else if(i===12){
