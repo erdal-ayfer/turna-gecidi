@@ -91,6 +91,12 @@ dialog #results{position:static;margin-top:10px;box-shadow:none;border:0;padding
 .popular a:hover{text-decoration:underline}
 .popular b{color:#b79d77}
 .home{padding:17px 0 60px}
+.film-link{width:fit-content;max-width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 21px;margin:0 auto 24px;background:linear-gradient(110deg,#173330,#102323);border:1px solid #3d7262;color:#a9efd6;border-radius:6px}
+.film-link strong{font-size:18px;font-weight:620}
+.film-link span{font-size:15px;color:var(--gold)}
+.film-link small{font-size:15px;color:#c5d3d4;border-left:1px solid #47635e;padding-left:12px}
+.film-link:hover{background:#1c3933;border-color:var(--gold)}
+@media(max-width:485px){.film-link{gap:3px 10px;padding:9px 16px;display:grid;grid-template-columns:auto 1fr;margin-bottom:19px}.film-link span{grid-row:span 2}.film-link small{border:none;padding:0;font-size:14px}.film-link strong{font-size:17px}}
 .section-title{display:flex;align-items:center;gap:20px;margin-bottom:20px}
 .section-title h2{display:flex;align-items:center;gap:13px;white-space:nowrap;font-size:28px}
 .section-title h2 .ico{color:var(--gold);width:24px;height:24px;stroke-width:1.55}
@@ -935,7 +941,30 @@ entry('oda-sohbeti',6,'Oda sohbeti','F4 → Sosyal → Sohbet · Genel, lonca ve
  h('Kanal seç')+list('Genel kanalı oda kahramanları görür. Lonca kanalında katıldıktan sonraki mesajları görürsün.','Özel kanalda karşılıklı arkadaşlarından birini seç. Göndermeden önce alttaki alıcı adını kontrol et.','Enter veya Gönder ile 140 karaktere kadar tek satır gönder. Mesajlar arasında en az iki saniye bekle. Uzun metnin üzerine gelerek tamamını okuyabilirsin.')+
  h('Gizlilik ve bildirim')+p('Son 30 ileti gösterilir. Sunucuda yedi günlük sohbet geçmişi tutulur. Oda sahibi sunucu kayıtlarına ve yedeklerine erişebilir. Özel bilgiler ve davet kodları paylaşma. Sessiz ile bir oyuncunun mesajlarını gizleyebilir, Sessizler ile geri açabilirsin. Bildir düğmesi ilgili mesajı oda yöneticisinin incelemesine açar.'),
  'genel sohbet lonca mesaj özel fısıltı sustur sessiz bildir engelle',['meydan','oda-sezonu']);
+const filmURL='https://erdal-ayfer.github.io/turna-gecidi/tanitim/';
+const filmSections=[
+ ['baslangic','Geçit açılıyor','Av ödülünü hesapla'],
+ ['seritler','Dört kahraman','Sınıfları karşılaştır'],
+ ['gelisim','Avdan ustalığa','EXP rotanı dene'],
+ ['beceri-evrimi','Beceriler ve evrim','Becerini geliştir'],
+ ['demirci','Çanta ve demirci','Yükseltme riskini gör'],
+ ['efsunlar','Setler ve yedi efsun','6. ve 7. efsunu değiştir'],
+ ['biletler','Anıtlar ve zindanlar','Boss ödüllerine bak'],
+ ['meslek-tarifleri','Meslekler ve kervan','Kervan yükünü hazırla'],
+ ['pet-rehberi','Yoldaşlar ve görünüm','Petini seç'],
+ ['birlik-avi','Mücadele ve şeref','Şerefini hesapla'],
+ ['gecit-defteri','Defter ve sezon kartı','Sezon puanını bul'],
+ ['meydan','Davetli oda','Oda avını hesapla'],
+ ['pazar','Oyuncu pazarı','Pazarda satış dene'],
+ ['kisayollar','Kendi rotanı çiz','Hedefini seç']
+];
+guide('tanitim',7,'İnteraktif tanıtım','İlk avdan ustalığa · 14 bölüm, 65 sahne ve 14 deneme.',land('grove'),
+ p('<a href="'+filmURL+'">Tanıtım filmini aç</a> ve Filmi başlat’a bas. Film 7 dakika 40 saniye sürer. Dilediğin bölümden başlayabilir veya doğrudan bir sistemi deneyebilirsin. Örnekler oyun kaydını etkilemez.')+
+ p('Bağlantıyı kopyala düğmesiyle açık bölümü veya denemeyi paylaş. Tanıtım için internet gerekir. Davetli oda ve oyuncu pazarı kapalı beta görüntüleridir.')+
+ table('Bölümü izle|Kendin dene',filmSections.map(([id,name,tryIt])=>['<a href="'+filmURL+'#'+id+'">'+name+'</a>','<a href="'+filmURL+'#'+id+'/dene">'+tryIt+'</a>'])),
+ 'film video tanıtım fragman interaktif etkileşimli rehber izle dene oynanış eğitim',['baslangic','gelisim','pazar']);
 entry('yenilikler',7,'v27 yenilikleri','Gelişim ödülleri, yerel kervan, piyasa, beceri evrimi, ganimet ve oda yenilikleri.',art(7),
+ h('İlk avdan ustalığa')+p(link('tanitim','İnteraktif tanıtımda')+' bölümleri izle, efsunları değiştir ve pazar satışından kalan altını hesapla. <a href="'+filmURL+'">Filmi aç</a>')+
  h('Seviye aralarında gelişim')+p('R → Av kaydı → '+link('gelisim','Gelişim')+' ile sıradaki ödülü ve kalan av tahminini gör. Stat puanları %30, %60 ve %100’de gelir. 10. seviyeden itibaren her %10’da ödül var. 100’den sonra ustalık gücü de üç aşamada gelir.')+
  h('Kervan ve piyasa')+p('F1 → Dünya → '+link('pazar','Pazar')+' içinde yerel meslek ürünlerini malzeme ve bilete dönüştür. Odaya bağlıyken Piyasa’dan fiyatlara bakabilir, Atölye’den eksik ürünleri birlikte alabilir ve itibarla şan ve emir yuvası kazanabilirsin.')+
  h('Sınıflar arası ganimet ve sabit efsunlar')+p('Avda ve boss sandıklarında sınıfa özel parçalar eşit şansla düşer. İlk beş '+link('efsunlar','efsun')+' sabit. Ay Mührü 6. ve 7. satırı açar. Yalnız boss sandığından çıkan Değişim Mührü açık Ay satırlarını yeniler. İksirlere B → Ek Çanta → İksirler yolundan ulaşabilirsin.')+
@@ -1051,6 +1080,7 @@ function home(){
  <div class="popular"><span>Popüler</span>${['ninja','kostumler','koz-hisari','efsunlar'].map((id,i)=>link(id,['Ninja','Ayaz Kanatları','Köz Hisarı','Efsunlar'][i])).join('<b>·</b>')}</div>
  </div></section>
  <div class="wrap home">
+ <a class="film-link" href="${filmURL}"><span aria-hidden="true">▶</span><strong>İnteraktif tanıtımı izle</strong><small>14 bölüm · 7 dk 40 sn</small></a>
  ${titleRow('Kategoriler',more('tum','Tüm sayfalar'))}
  ${catCards()}
  <div class="columns">
