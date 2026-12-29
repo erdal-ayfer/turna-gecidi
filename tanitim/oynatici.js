@@ -4,7 +4,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'
 document.querySelectorAll('[data-i]').forEach(e=>e.outerHTML=icon(e.dataset.i));
 if(innerWidth<=580){$('read').classList.add('active');$('read').setAttribute('aria-pressed','true');$('reading').hidden=false}
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),num=x=>Number(x).toLocaleString('tr-TR'),line=(a,b,cls='')=>'<div class="line '+cls+'"><span>'+a+'</span><b>'+b+'</b></div>';
-const labs=['Av ödülünü hesapla','Sınıfları karşılaştır','EXP rotanı dene','Becerini evrimle','Demirciyi dene','İlmekleri değiştir','Zindanını seç','Kervan yükünü hazırla','Yoldaşını seç','Şerefini hesapla','Sezon puanını bul','Çevrim içi avnı hesapla','Pazarda satış dene','Rotanı seç'];
+const labs=['Av ödülünü hesapla','Sınıfları karşılaştır','EXP rotanı dene','Becerini evrimle','Demirciyi dene','Bonusları değiştir','Zindanını seç','Kervan yükünü hazırla','Yoldaşını seç','Şerefini hesapla','Sezon puanını bul','Çevrim içi avnı hesapla','Pazarda satış dene','Rotanı seç'];
 const foldText=t=>t.toLocaleLowerCase('tr').replaceAll('ı','i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 let chapter=-1,scene=-1,expanded=-1,labOpen=false,lastScroll=0,started=false,memory=0,restore=false;
 const find=(a,t)=>Math.max(0,a.findLastIndex(s=>s.at<=t+.001));
@@ -110,7 +110,7 @@ function demo(i){lab.onclick=null;
  }else if(i===2){
  ui=slider('Karakter seviyesi',0,1,100,48)+slider('Seviye ilerlemesi (%)',1,0,99,43)+select('Av rotası',2,D.routes.map(z=>z.name),4);
  render=()=>{let lv=y(0),r=D.routes[y(2)],pr=y(1),zone=lv<32?0:lv<65?1:2,cost=D.xp[lv-1],xp=Math.floor(pr*cost/100),step=lv>=10?Math.floor(pr/10)+1:pr<30?3:pr<60?6:10,hunt=Math.round(r.exp*(r.area<zone?.25:1)),left=Math.ceil(cost*step/10)-xp;
- let reward=['1 toz','1 külçe','1 stat','1 öz','1 Örgü Parçası','1 stat','1 toz','1 külçe','1 Örgü Parçası','1 stat ve 1 beceri'][step-1];
+ let reward=['1 toz','1 külçe','1 stat','1 öz','1 Bonus Parçası','1 stat','1 toz','1 külçe','1 Bonus Parçası','1 stat ve 1 beceri'][step-1];
  if(lv==100&&[3,6,10].includes(step))reward='+1 saldırı ve +'+(step==10?9:8)+' can';
  return '<big>%'+step*10+' • '+reward+'</big>'+line('Ödüle kalan EXP',num(left))+(r.level>lv?'<p>Bu rota '+r.level+'. seviyede açılır.</p>':line('Av başına EXP',hunt)+line('Kalan av',num(Math.ceil(left/hunt)))+(r.area<zone?'<p>Eski bölgede EXP %25’e düşer.</p>':''))};
  note='İksirsiz av tahmini. Önceki kademe av şartının tamamlandığı varsayılır. 100. seviyede ilk ustalık gösterilir.';
@@ -127,7 +127,7 @@ function demo(i){lab.onclick=null;
  return '<big>'+s.name+'  +'+(j+1)+'</big>'+line('Başarı','%'+r[0])+line('Değişmez','%'+(r[1]+(leg?r[3]:0)))+line('Düşüş','%'+r[2])+line('Yanma','%'+(leg?0:r[3]))+line('Külçe / Öz / Toz',c.slice(0,3).join(' / '))+line('Altın',num(c[3]))+'<p>'+s.bonus+'</p>'};
  note='Bir denemenin bedeli ve olasılıkları. Seviye ve nadirlik yükseltmeleri ayrı yapılır.';
  }else if(i===5){
- ui=select('Ekipman yuvası',0,A.SLOTS)+btn('roll','6. ve 7. ilmeği değiştir');
+ ui=select('Ekipman yuvası',0,A.SLOTS)+btn('roll','6. ve 7. bonusu değiştir');
  let base=[],moon=[],count=0,slot=-1;
  function draw(arr,n){let pool=[...arr];return Array.from({length:n},()=>{let id=pool.splice(Math.floor(Math.random()*pool.length),1)[0],r=Math.random()*100,p=A.POWERS[id][r<40?0:r<70?1:r<88?2:r<98?3:4],a=A.AFFIXES[id];return [a[0],A.ATTR[a[1]]+' +'+(['monument','boss','finish'].includes(a[1])?'%':'')+(a[1]==='speed'?num(p/100):p)]})}
  render=()=>{if(y(0)!==slot){slot=y(0);base=draw(D.pool[slot][0],5);moon=draw(D.pool[slot][1],2);count=0}
@@ -164,7 +164,7 @@ function demo(i){lab.onclick=null;
  render=()=>{let n=y(0)*y(1),post=Math.ceil(n/100),tax=Math.ceil(n/20);return n<100||n>1e9?'<p>Emir tutarı 100 ile 1 milyar altın arasında olmalı.</p>':'<big>'+num(n-post-tax)+' net altın</big>'+line('Tam satış',num(n))+line('İlan • %1','−'+num(post))+line('Satış • %5','−'+num(tax))+line('Ek emir yuvası','+'+Math.min(5,Math.floor(y(2)/10)))+line('Şan eşiği sayısı',Math.floor(y(2)/5))};
  note='Tamamı yazdığın fiyattan satılırsa alacağın tutar. Fiyatlar örnektir. İtibar, Atölye siparişlerinden gelir.';
  }else{
- ui='<p>Ne yapmak istiyorsun? Bir hedef seçip ilgili sahneye dön.</p>'+[[2,'İlk silahımı kuşanayım'],[11,'Seviye atlayayım'],[16,'Bir beceriyi geliştireyim'],[28,'Ay ilmeklerini yenileyeyim'],[31,'Kül Yelesi’yle savaşayım'],[38,'Kervandan bilet alayım'],[57,'Piyasaya bakayım']].map(([id,t])=>'<button data-sc="'+id+'">'+t+' ↗</button>').join('');
+ ui='<p>Ne yapmak istiyorsun? Bir hedef seçip ilgili sahneye dön.</p>'+[[2,'İlk silahımı kuşanayım'],[11,'Seviye atlayayım'],[16,'Bir beceriyi geliştireyim'],[28,'ek bonusları yenileyeyim'],[31,'Kül Yelesi’yle savaşayım'],[38,'Kervandan bilet alayım'],[57,'Piyasaya bakayım']].map(([id,t])=>'<button data-sc="'+id+'">'+t+' ↗</button>').join('');
  bind=()=>lab.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>jump(S[b.dataset.sc].at))
  }
  lab.innerHTML='<div class="eyebrow">Deneme • '+String(i+1).padStart(2,'0')+'</div><h2>'+labs[i]+'</h2>'+ui+'<div id="res" aria-live="polite" class="result"></div><small>'+note+'</small>';
